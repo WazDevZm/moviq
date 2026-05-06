@@ -2,7 +2,7 @@ import ultralytics
 from fastapi import FastAPI, UploadFile, File 
 import sqlite3
 import cv2
-ikmport numpy as np 
+import numpy as np
 from datetime import datetime
 from ultralytics import YOLO
 import easyocr
@@ -31,7 +31,15 @@ def init_db() :
        )
     conn.commit()
     conn.close()
+'''
+in this stack we are using :
+- YOLO
+- EasyOCR
+- FastAPI
+- SQLite
+and many other tools that will be listed in the requirements.txt file that will be used to run this project.
 
+'''
 
 
 init_db() # calling the function that has just been declared in the main body of this code block

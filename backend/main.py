@@ -1,30 +1,4 @@
-from fastapi import fastapi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import sqlite3
-
-
-from sr lit3
-
-
+import ultralytics
 from fastapi import FastAPI, UploadFile, File 
 import sqlite3
 import cv2
@@ -35,11 +9,31 @@ import easyocr
 
 app = FastAPI(title = "moviq")
 
-# MODELS
+# MODELS 
 vehicle_model = YOLO ("yolov8n.pt") # to be used for the car detection in the system
 reader = easyocr.Reader(['en']) # reads the number plates better
 
-# DATABASE FOR LOGGING
+# DATABASE FOR LOGGING DATA
 
 def init_db() :
     conn = sqlite3.connect ("parking.db")
+    c = conn.cursor()
+
+    c.execute("""
+    CREATE TABLE IF NOT EXISTS parking (
+    if INTEGER PRIMARY KEY AUTOINCREMENT,
+    plate TEXT, 
+    entry_time TEXT, 
+    exit_time TEXT,
+    fee REAL,
+    status TEXT, ) 
+    """
+       )
+    conn.commit()
+    conn.close()
+
+
+
+init_db() # calling the function that has just been declared in the main body of this code block
+
+
